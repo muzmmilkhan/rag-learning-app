@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #07080b;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+  color: #ececec;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 10%, rgba(124, 58, 237, 0.1), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.35);
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/[0.07] bg-zinc-900/60 shadow-2xl shadow-black/30 backdrop-blur-xl;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-zinc-200 transition hover:bg-white/10 disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-emerald-400 px-4 py-2 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-300 active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-zinc-100 transition hover:bg-white/10;
+  }
+}
+
+/* ---------- lesson prose (HTML from the course file) ---------- */
+.lesson-prose {
+  color: #d4d4d8;
+  line-height: 1.75;
+}
+.lesson-prose > * + * {
+  margin-top: 0.85em;
+}
+.lesson-prose h4 {
+  margin-top: 1.4em;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+.lesson-prose strong {
+  color: #a7f3d0;
+  font-weight: 600;
+}
+.lesson-prose em {
+  color: #fde68a;
+}
+.lesson-prose ul,
+.lesson-prose ol {
+  padding-left: 1.3em;
+}
+.lesson-prose ul {
+  list-style: disc;
+}
+.lesson-prose ol {
+  list-style: decimal;
+}
+.lesson-prose li + li {
+  margin-top: 0.3em;
+}
+.lesson-prose li::marker {
+  color: #34d399;
+}
+.lesson-prose pre {
+  overflow-x: auto;
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  border-radius: 14px;
+  background: #050607;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #d1fae5;
+}
+.lesson-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.lesson-prose :not(pre) > code {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.1em 0.35em;
+}
+.lesson-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.lesson-prose th,
+.lesson-prose td {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+.story-text {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #f4f4f5;
+}
+@media (min-width: 768px) {
+  .story-text {
+    font-size: 1.45rem;
+  }
+}
+
+/* ---------- diagrams (Mermaid 13 SVG) ---------- */
+.diagram-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  background:
+    radial-gradient(600px 240px at 50% 0%, rgba(16, 185, 129, 0.12), transparent 70%),
+    #050607;
+  padding: 18px;
+}
+.diagram-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(52, 211, 153, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  pointer-events: none;
+}
+.diagram-svg {
+  --mermaid-mainBkg: #052e22;
+  --mermaid-nodeBorder: #10b981;
+  --mermaid-nodeTextColor: #d1fae5;
+  --mermaid-lineColor: #34d399;
+  --mermaid-strokeWidth: 1.6px;
+  --mermaid-dropShadow: none;
+  --mermaid-fontSize: 14px;
+  display: flex;
+  justify-content: center;
+}
+.diagram-svg svg {
+  width: 100%;
+  max-width: 100% !important;
+  height: auto;
+  max-height: var(--diagram-max-h, 520px);
+}
+.diagram-svg g.edge path:not(.marker) {
+  stroke-dasharray: 7 6;
+  animation: edge-flow 1.4s linear infinite;
+  animation-delay: var(--flow-delay, 0s);
+  transition: stroke 0.3s, stroke-width 0.3s, opacity 0.3s;
+}
+.diagram-svg svg:not(.stepping) g.node rect,
+.diagram-svg svg:not(.stepping) g.node polygon,
+.diagram-svg svg:not(.stepping) g.node circle {
+  animation: node-glow 3.6s ease-in-out infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+.diagram-svg g.node {
+  transition: opacity 0.35s;
+}
+.diagram-svg g.node rect,
+.diagram-svg g.node polygon,
+.diagram-svg g.node circle {
+  transition: stroke 0.3s, fill 0.3s, stroke-width 0.3s;
+}
+.diagram-svg svg.stepping g.node:not(.is-visited) {
+  opacity: 0.32;
+}
+.diagram-svg svg.stepping g.edge:not(.is-visited) {
+  opacity: 0.2;
+}
+.diagram-svg g.node.is-visited rect,
+.diagram-svg g.node.is-visited polygon {
+  stroke: #34d399;
+  fill: #064e3b;
+}
+.diagram-svg g.node.is-source rect,
+.diagram-svg g.node.is-source polygon {
+  stroke: #a78bfa;
+  stroke-width: 2.6px;
+  fill: #2e1065;
+}
+.diagram-svg g.node.is-target rect,
+.diagram-svg g.node.is-target polygon {
+  stroke: #fbbf24;
+  stroke-width: 3px;
+  fill: #3a2a05;
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.65));
+}
+.diagram-svg g.edge.is-active path:not(.marker) {
+  stroke: #fbbf24;
+  stroke-width: 3px;
+  animation-duration: 0.5s;
+}
+.diagram-svg g.edge.is-active path.marker {
+  fill: #fbbf24;
+}
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+@keyframes node-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.55));
+  }
+}
+
+.caret {
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram-svg g.edge path,
+  .diagram-svg g.node rect,
+  .caret {
+    animation: none !important;
+  }
+}

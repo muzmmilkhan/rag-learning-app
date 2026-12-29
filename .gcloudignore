@@ -1,0 +1,12 @@
+# Files NOT uploaded by `gcloud run deploy --source .` (Cloud Build gets the rest).
+.gcloudignore
+.git
+.gitignore
+**/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+.venv/
+**/__pycache__/
+.pytest_cache/
+*.log
